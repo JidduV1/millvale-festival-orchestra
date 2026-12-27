@@ -148,11 +148,150 @@
                 padding: 25px;
             }
         }
+
+/* MFO UNIVERSAL NAVIGATION MENU */
+
+.mfo-nav-button {
+    position: fixed;
+    top: 22px;
+    right: 25px;
+    z-index: 1002;
+    width: 52px;
+    height: 48px;
+    border: 1px solid #b89b5b;
+    background: #171717;
+    color: #f5f2eb;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.mfo-nav-button span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: #d0b77e;
+    transition: 0.3s;
+}
+
+.mfo-nav-button[aria-expanded="true"] span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.mfo-nav-button[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.mfo-nav-button[aria-expanded="true"] span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.mfo-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.mfo-nav-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mfo-nav-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(420px, 88vw);
+    height: 100vh;
+    overflow-y: auto;
+    padding: 110px 45px 45px;
+    background: #f5f2eb;
+    color: #171717;
+    z-index: 1001;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    box-shadow: -10px 0 35px rgba(0,0,0,0.15);
+}
+
+.mfo-nav-panel.open {
+    transform: translateX(0);
+}
+
+.mfo-nav-title {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a4864d;
+    margin-bottom: 35px;
+}
+
+.mfo-nav-panel a {
+    display: block;
+    padding: 17px 0;
+    border-bottom: 1px solid #d8d1c4;
+    color: #171717;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    transition: color 0.2s;
+}
+
+.mfo-nav-panel a:hover {
+    color: #a4864d;
+}
+
+@media (max-width: 600px) {
+    .mfo-nav-button {
+        top: 15px;
+        right: 15px;
+    }
+
+    .mfo-nav-panel {
+        padding: 95px 30px 35px;
+    }
+}
+
+        
     </style>
 </head>
 
 <body>
 
+
+<button
+    class="mfo-nav-button"
+    id="mfoNavButton"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mfoNavPanel"
+>
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<div class="mfo-nav-overlay" id="mfoNavOverlay"></div>
+
+<nav class="mfo-nav-panel" id="mfoNavPanel" aria-label="Main navigation">
+
+    <div class="mfo-nav-title">
+        MILLVALE FESTIVAL ORCHESTRA
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+
+</nav>
+
+    
     <!-- NAVIGATION -->
 
     <nav>
@@ -335,5 +474,43 @@
 
     </footer>
 
+    
+<script>
+    const navButton = document.getElementById("mfoNavButton");
+    const navPanel = document.getElementById("mfoNavPanel");
+    const navOverlay = document.getElementById("mfoNavOverlay");
+
+    function openMfoMenu() {
+        navPanel.classList.add("open");
+        navOverlay.classList.add("open");
+        navButton.setAttribute("aria-expanded", "true");
+        navButton.setAttribute("aria-label", "Close navigation menu");
+    }
+
+    function closeMfoMenu() {
+        navPanel.classList.remove("open");
+        navOverlay.classList.remove("open");
+        navButton.setAttribute("aria-expanded", "false");
+        navButton.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    navButton.addEventListener("click", function () {
+        if (navPanel.classList.contains("open")) {
+            closeMfoMenu();
+        } else {
+            openMfoMenu();
+        }
+    });
+
+    navOverlay.addEventListener("click", closeMfoMenu);
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMfoMenu();
+        }
+    });
+</script>
+
+    
 </body>
 </html>
