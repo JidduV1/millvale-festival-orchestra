@@ -105,7 +105,248 @@
 
             <h1>Millvale Festival Orchestra</h1>
 
-            <p><a href="about.html">About</a></p>
+            
+<!-- MAIN NAVIGATION MENU -->
+
+<style>
+    .mfo-menu-button {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        background: none;
+        border: 1px solid #b89b5b;
+        color: #b89b5b;
+        padding: 12px 16px;
+        cursor: pointer;
+        font-size: 22px;
+        z-index: 1001;
+    }
+
+    .mfo-menu-button:hover {
+        background: #b89b5b;
+        color: #0b0b0c;
+    }
+
+    .mfo-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+        z-index: 1000;
+    }
+
+    .mfo-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mfo-drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(600px, 88vw);
+        height: 100vh;
+        background: #f7f5f2;
+        padding: 35px;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.35s ease;
+        z-index: 1002;
+        text-align: left;
+    }
+
+    .mfo-drawer.open {
+        transform: translateX(0);
+    }
+
+    .mfo-drawer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+    }
+
+    .mfo-drawer-title {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        color: #111;
+        margin: 0;
+    }
+
+    .mfo-close {
+        background: none;
+        border: none;
+        font-size: 32px;
+        cursor: pointer;
+        color: #111;
+    }
+
+    .mfo-menu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 35px;
+    }
+
+    .mfo-menu-group {
+        border-top: 1px solid #c9c4ba;
+        padding-top: 18px;
+    }
+
+    .mfo-menu-group h2 {
+        font-size: 21px;
+        margin: 0 0 14px;
+        color: #111;
+    }
+
+    .mfo-menu-group a {
+        display: block;
+        color: #666;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 12px 0;
+        transition: color 0.2s ease;
+    }
+
+    .mfo-menu-group a:hover {
+        color: #a4864d;
+    }
+
+    .mfo-menu-footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #c9c4ba;
+        color: #a4864d;
+        font-family: Georgia, serif;
+        font-size: 20px;
+    }
+
+    body.mfo-menu-open {
+        overflow: hidden;
+    }
+
+    @media (max-width: 500px) {
+        .mfo-drawer {
+            padding: 25px;
+        }
+
+        .mfo-menu-grid {
+            gap: 25px 18px;
+        }
+
+        .mfo-menu-group h2 {
+            font-size: 18px;
+        }
+
+        .mfo-menu-group a {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<button
+    class="mfo-menu-button"
+    id="mfoOpen"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+>
+    ☰
+</button>
+
+<div class="mfo-overlay" id="mfoOverlay"></div>
+
+<nav
+    class="mfo-drawer"
+    id="mfoDrawer"
+    aria-label="Main navigation"
+    aria-hidden="true"
+>
+    <div class="mfo-drawer-top">
+
+        <h2 class="mfo-drawer-title">
+            MILLVALE<br>FESTIVAL ORCHESTRA
+        </h2>
+
+        <button
+            class="mfo-close"
+            id="mfoClose"
+            aria-label="Close navigation menu"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div class="mfo-menu-grid">
+
+        <div class="mfo-menu-group">
+            <h2>Discover</h2>
+            <a href="about.html">About Us</a>
+            <a href="about.html">Our Mission</a>
+            <a href="about.html">Our Community</a>
+        </div>
+
+        <div class="mfo-menu-group">
+            <h2>Performances</h2>
+            <a href="index.html">Concerts & Events</a>
+            <a href="index.html">Gallery</a>
+        </div>
+
+        <div class="mfo-menu-group">
+            <h2>Get Involved</h2>
+            <a href="index.html">Join the Orchestra</a>
+            <a href="index.html">Support Us</a>
+        </div>
+
+        <div class="mfo-menu-group">
+            <h2>Connect</h2>
+            <a href="mailto:jidduv@alumni.cmu.edu">Contact Us</a>
+        </div>
+
+    </div>
+
+    <div class="mfo-menu-footer">
+        Bringing Music. Building Community.
+    </div>
+
+</nav>
+
+<script>
+    const mfoOpen = document.getElementById("mfoOpen");
+    const mfoClose = document.getElementById("mfoClose");
+    const mfoDrawer = document.getElementById("mfoDrawer");
+    const mfoOverlay = document.getElementById("mfoOverlay");
+
+    function openMfoMenu() {
+        mfoDrawer.classList.add("open");
+        mfoOverlay.classList.add("open");
+        document.body.classList.add("mfo-menu-open");
+
+        mfoDrawer.setAttribute("aria-hidden", "false");
+        mfoOpen.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMfoMenu() {
+        mfoDrawer.classList.remove("open");
+        mfoOverlay.classList.remove("open");
+        document.body.classList.remove("mfo-menu-open");
+
+        mfoDrawer.setAttribute("aria-hidden", "true");
+        mfoOpen.setAttribute("aria-expanded", "false");
+    }
+
+    mfoOpen.addEventListener("click", openMfoMenu);
+    mfoClose.addEventListener("click", closeMfoMenu);
+    mfoOverlay.addEventListener("click", closeMfoMenu);
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeMfoMenu();
+        }
+    });
+</script>
+
             
             <p class="tagline">
                 Bringing Music. Building Community.
