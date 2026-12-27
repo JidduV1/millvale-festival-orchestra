@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Mission | Millvale Festival Orchestra</title>
+
+    <meta name="description" content="Discover the mission of the Millvale Festival Orchestra: bringing exceptional music, artistic excellence, and meaningful cultural experiences to Pittsburgh and Western Pennsylvania.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f2eb;
+            color: #171717;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #111111;
+            color: #f5f2eb;
+            padding: 25px 8%;
+            border-bottom: 3px solid #b89b5b;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d0b77e;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .header-name {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-align: right;
+        }
+
+        .hero {
+            padding: 100px 8% 75px;
+            text-align: center;
+            border-bottom: 1px solid #d8d1c4;
+        }
+
+        .eyebrow {
+            color: #a4864d;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 86px);
+            font-weight: normal;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #b89b5b;
+            margin: 25px auto;
+        }
+
+        .hero-subtitle {
+            max-width: 750px;
+            margin: auto;
+            font-size: clamp(19px, 2.5vw, 26px);
+            color: #514d45;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 75px 30px 90px;
+        }
+
+        .intro {
+            font-size: 21px;
+            line-height: 1.9;
+            margin-bottom: 65px;
+            color: #39362f;
+        }
+
+        .mission-section {
+            margin-bottom: 55px;
+        }
+
+        .mission-section h2 {
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 18px;
+            color: #171717;
+        }
+
+        .mission-section h2::after {
+            content: "";
+            display: block;
+            width: 42px;
+            height: 2px;
+            background: #b89b5b;
+            margin-top: 13px;
+        }
+
+        .mission-section p {
+            font-size: 17px;
+            color: #514d45;
+            margin-bottom: 20px;
+            line-height: 1.95;
+        }
+
+        .mission-highlight {
+            background: #171717;
+            color: #f5f2eb;
+            padding: 55px 45px;
+            margin: 75px 0;
+            border-left: 5px solid #b89b5b;
+        }
+
+        .mission-highlight p {
+            font-size: clamp(23px, 3vw, 32px);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .mission-highlight span {
+            display: block;
+            margin-top: 25px;
+            color: #d0b77e;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .closing {
+            text-align: center;
+            padding-top: 35px;
+        }
+
+        .closing h2 {
+            font-size: 35px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .closing p {
+            font-size: 18px;
+            color: #514d45;
+        }
+
+        footer {
+            background: #111111;
+            color: #c9c1b3;
+            text-align: center;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        footer a {
+            color: #d0b77e;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .header-name {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .hero {
+                padding: 75px 22px 55px;
+            }
+
+            main {
+                padding: 55px 23px 65px;
+            }
+
+            .intro {
+                font-size: 18px;
+            }
+
+            .mission-section h2 {
+                font-size: 26px;
+            }
+
+            .mission-section p {
+                font-size: 16px;
+            }
+
+            .mission-highlight {
+                padding: 35px 25px;
+            }
+
+            .closing h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">MFO.</a>
+
+            <div class="header-name">
+                MILLVALE FESTIVAL ORCHESTRA
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">OUR PURPOSE · OUR VISION</div>
+
+        <h1>Our Mission.</h1>
+
+        <div class="gold-line"></div>
+
+        <p class="hero-subtitle">
+            Bringing exceptional music to our community.
+            Celebrating artistic excellence.
+            Building lasting cultural connections.
+        </p>
+    </section>
+
+    <main>
+
+        <div class="intro">
+            The Millvale Festival Orchestra is founded on the belief
+            that music is one of the most powerful expressions of
+            human creativity, connection, and cultural identity.
+            Our mission is to bring exceptional musical experiences
+            to the Pittsburgh region, enriching the cultural life
+            of our communities through the performance, celebration,
+            and appreciation of music.
+        </div>
+
+        <section class="mission-section">
+            <h2>Music for Our Community</h2>
+
+            <p>
+                Rooted in the community of Millvale and serving
+                the greater Pittsburgh region, we seek to create
+                meaningful opportunities for people of all
+                backgrounds to experience the beauty, depth,
+                and diversity of orchestral music.
+            </p>
+
+            <p>
+                We believe that access to high-quality musical
+                performances should not be limited by geography,
+                circumstance, or familiarity with the classical
+                tradition. Great music belongs to everyone, and
+                we are committed to bringing it closer to the
+                people and communities who make our region
+                extraordinary.
+            </p>
+        </section>
+
+        <section class="mission-section">
+            <h2>Artistic Excellence</h2>
+
+            <p>
+                At the heart of our organization is a commitment
+                to artistic excellence. We strive to present
+                performances that reflect the highest standards
+                of musicianship, professionalism, interpretation,
+                and artistic integrity.
+            </p>
+
+            <p>
+                Through the dedication of talented musicians
+                and the exploration of an expansive repertoire,
+                we aim to offer audiences performances that are
+                both intellectually engaging and deeply moving.
+                We believe that every performance deserves the
+                preparation, care, and artistic commitment
+                associated with the finest musical institutions.
+            </p>
+        </section>
+
+        <section class="mission-section">
+            <h2>A Broad Musical Vision</h2>
+
+            <p>
+                While classical music remains an essential part
+                of our identity, our musical vision extends beyond
+                a single tradition or genre. We embrace the
+                opportunity to explore a broad musical landscape,
+                bringing together classical repertoire, contemporary
+                works, and other musical traditions that reflect
+                the richness and diversity of our cultural
+                environment.
+            </p>
+
+            <p>
+                We believe that music should be a living, evolving
+                conversation between generations, traditions,
+                performers, and audiences.
+            </p>
+        </section>
+
+        <section class="mission-section">
+            <h2>Strengthening Our Cultural Community</h2>
+
+            <p>
+                Equally important to our artistic mission is
+                our responsibility to the community. We envision
+                the Millvale Festival Orchestra as more than
+                a performing ensemble. We aspire to be a cultural
+                resource, a gathering place, and a meaningful
+                contributor to the artistic life of Western
+                Pennsylvania.
+            </p>
+
+            <p>
+                By fostering relationships with local communities,
+                supporting musical engagement, and creating
+                opportunities for shared cultural experiences,
+                we hope to strengthen the connection between
+                professional musical artistry and the people
+                it serves.
+            </p>
+        </section>
+
+        <section class="mission-section">
+            <h2>Inspiring Future Generations</h2>
+
+            <p>
+                We recognize that a thriving cultural community
+                depends upon both artistic ambition and public
+                participation. Our goal is to cultivate an
+                environment in which established concertgoers,
+                young listeners, aspiring musicians, and those
+                discovering orchestral music for the first time
+                can feel equally welcome.
+            </p>
+
+            <p>
+                Through our performances and community presence,
+                we seek to encourage curiosity, inspire future
+                generations, and demonstrate the enduring
+                relevance of live music.
+            </p>
+        </section>
+
+        <div class="mission-highlight">
+            <p>
+                "Exceptional music has the ability to bring
+                people together, transcend boundaries, and
+                leave a lasting impression far beyond the
+                concert hall."
+            </p>
+
+            <span>
+                MILLVALE FESTIVAL ORCHESTRA
+            </span>
+        </div>
+
+        <section class="closing">
+            <h2>Our Commitment.</h2>
+
+            <p>
+                The Millvale Festival Orchestra exists to
+                celebrate the transformative power of music
+                while contributing to the cultural vitality
+                of the Pittsburgh region.
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p>
+                To bring exceptional music to our community,
+                create meaningful cultural experiences, and
+                make the richness of musical expression
+                accessible to all.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            MILLVALE FESTIVAL ORCHESTRA
+        </p>
+
+        <p style="margin-top: 12px;">
+            <a href="index.html">RETURN TO HOMEPAGE</a>
+        </p>
+
+        <p style="margin-top: 15px;">
+            MILLVALE · PENNSYLVANIA
+        </p>
+    </footer>
+
+</body>
+</html>
